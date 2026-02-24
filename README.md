@@ -1,15 +1,17 @@
-# BGFX Tutorial - GLFW + Vulkan
+# BGFX Example - GLFW + Vulkan
 
-简单的 BGFX 图形渲染教程，使用 GLFW 窗口和 Vulkan 渲染彩色四边形。
+简单的 BGFX 图形渲染示例，使用 GLFW 窗口和 Vulkan 渲染彩色四边形。
 
 [![License](https://img.shields.io/badge/license-BSD%202--Clause-blue.svg)](LICENSE)
 
+本示例的代码实际上参照了一篇现有的较为过时的教程，并对教程中的代码进行了很多修改以适配最新版本。[教程原文](https://www.sandeepnambiar.com/getting-started-with-bgfx/)
+
 ## 特性
 
-- 🎨 BGFX 跨平台渲染引擎
-- 🚀 Vulkan 渲染后端
-- 🪟 GLFW (支持 Wayland/X11)
-- 📦 清晰的项目结构
+- BGFX 跨平台渲染引擎
+- Vulkan 渲染后端
+- GLFW (支持 Wayland/X11)
+- 清晰的项目结构
 
 ## 快速开始
 
@@ -18,13 +20,7 @@
 **Arch Linux:**
 
 ```bash
-sudo pacman -S glfw vulkan-headers gcc make
-```
-
-**Ubuntu/Debian:**
-
-```bash
-sudo apt install libglfw3-dev vulkan-sdk build-essential
+sudo pacman -S glfw
 ```
 
 ### 构建
@@ -70,7 +66,7 @@ Makefile   - 构建脚本
    init.type = bgfx::RendererType::OpenGL;
    ```
 
-2. 编辑 `Makefile:31,35`:
+2. 编辑 `Makefile`中"编译着色器"部分的命令参数:
    ```makefile
    -p 120  # 替换 -p spirv
    ```
@@ -80,37 +76,15 @@ Makefile   - 构建脚本
    make clean && make
    ```
 
-## 渲染后端支持
-
-| 后端 | Shader Profile |
-|------|----------------|
-| Vulkan | `spirv` |
-| OpenGL | `120` / `330` |
-| OpenGL ES | `300_es` |
-
-## 故障排除
-
-**找不到 GLFW 头文件**
-
-```bash
-sudo pacman -S glfw  # Arch
-sudo apt install libglfw3-dev  # Ubuntu
-```
-
-**Vulkan 初始化失败**
-
-检查 Vulkan 支持: `vulkaninfo`
-
-**Shader 编译失败**
-
-确保 Makefile 中的 shader profile 与渲染器匹配
-
 ## 资源
 
 - [BGFX 文档](https://bkaradzic.github.io/bgfx/)
 - [BGFX GitHub](https://github.com/bkaradzic/bgfx)
-- [Vulkan 教程](https://vulkan-tutorial.com/)
 
 ## 许可证
 
 BSD 2-Clause License
+
+## 贡献
+
+若你发现该示例有可以改进的地方，请随时发送 Issue 或者 Pull Request！
